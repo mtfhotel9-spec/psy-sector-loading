@@ -1,580 +1,244 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PSY SECTOR | IMPERIAL RP</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSY SECTOR — Loading</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{--blue:#6aa9e8;--ice:#e8eef7;--muted:#aab5c4}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b11;color:#f3f6fa;font-family:Arial,Helvetica,sans-serif}
+body{position:relative}
+#backdrop,.shade{position:absolute;inset:0}
+#backdrop{background:#111923 center/cover no-repeat;transform:scale(1.035);transition:opacity 1.4s ease,background-image 1s ease;animation:slowpan 28s ease-in-out infinite alternate}
+.shade{background:linear-gradient(90deg,rgba(5,9,15,.82),rgba(5,9,15,.43) 55%,rgba(5,9,15,.58)),linear-gradient(0deg,rgba(3,7,12,.86),rgba(3,7,12,.08) 55%,rgba(3,7,12,.46));pointer-events:none}
+@keyframes slowpan{from{transform:scale(1.035) translateX(-.4%)}to{transform:scale(1.09) translateX(.4%)}}
+.top{position:absolute;top:5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:clamp(18px,2.2vw,27px);font-weight:800;letter-spacing:.13em}
+.brand small{display:block;margin-top:6px;color:#c1cad6;font-size:10px;font-weight:500;letter-spacing:.2em}
+.server{color:#cbd4df;font-size:11px;letter-spacing:.17em;text-align:right;text-transform:uppercase}
+.server:before{content:"";display:inline-block;width:7px;height:7px;margin:0 9px 1px 0;border-radius:50%;background:#7fc59a;box-shadow:0 0 10px #7fc59a}
+.center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(680px,86vw);text-align:left}
+.kicker{font-size:11px;color:#c2d0df;letter-spacing:.24em;text-transform:uppercase;margin-bottom:15px}
+.title{font-size:clamp(38px,6.5vw,76px);font-weight:800;letter-spacing:.035em;line-height:1;text-shadow:0 3px 22px #000}
+.subtitle{font-size:12px;color:#c8d3df;letter-spacing:.25em;margin-top:14px;text-transform:uppercase}
+.separator{height:1px;width:100%;margin:30px 0 22px;background:linear-gradient(90deg,#7aaee0aa,transparent)}
+.loadlabel{font-size:clamp(15px,1.7vw,19px);font-weight:600;color:#f0f3f7}
+.barrow{display:flex;align-items:center;gap:14px;margin:14px 0 0}
+.track{height:5px;flex:1;background:#ffffff2b;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:#9bc8f0;border-radius:8px;box-shadow:0 0 12px #7bb8f0aa;transition:width .25s ease}
+.fill.indeterminate{width:32%;animation:indeterminate 1.5s ease-in-out infinite}
+@keyframes indeterminate{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+.percent{min-width:44px;text-align:right;color:#e8edf4;font-size:13px;font-variant-numeric:tabular-nums}
+.status{color:#c2ccd8;font-size:12px;margin-top:12px;min-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filecount{color:#9eacbc;font-size:11px;margin-top:6px;letter-spacing:.04em}.tipbox{margin-top:19px;padding:13px 15px;border-left:2px solid #83b8e8;background:linear-gradient(90deg,#142234bb,#10192366);max-width:620px}.tiphead{font-size:9px;color:#9fc8ee;letter-spacing:.2em;text-transform:uppercase;margin-bottom:7px}.tiptext{font-size:13px;line-height:1.5;color:#e2e9f1;min-height:38px}
+.extras{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}.sound{border:1px solid #ffffff45;background:#0b1420a8;color:#eaf1f8;padding:9px 13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;cursor:pointer}.sound:hover{background:#24384d}.intel{color:#9eacbc;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.bottom{position:absolute;bottom:5%;left:5%;right:5%;display:flex;justify-content:space-between;gap:18px;color:#c0cad6;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.bottom span:last-child{text-align:right}
+@media(max-width:600px){
+ .top{top:4%;left:5%;right:5%;align-items:flex-start}
+ .brand{font-size:17px}.brand small{font-size:8px}
+ .server{font-size:9px;max-width:42%;line-height:1.5}
+ .center{top:48%;width:88vw}
+ .title{font-size:clamp(34px,10vw,54px)}
+ .subtitle{font-size:10px;letter-spacing:.18em}
+ .separator{margin:25px 0 19px}
+ .bottom{bottom:4%;font-size:8px;letter-spacing:.07em}.tipbox{margin-top:14px;padding:10px 12px}.tiptext{font-size:12px;min-height:48px}.tiphead{font-size:8px}.extras{margin-top:16px;gap:9px}.sound{font-size:9px;padding:8px 10px}.intel{font-size:8px}
 }
-
-body {
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: #050a12;
-    color: #dceeff;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* BACKGROUND */
-
-.background {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 70% 45%, #12304b 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 80%, #10233c 0%, transparent 45%),
-        linear-gradient(120deg, #03070d, #081525 60%, #030810);
-}
-
-.background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 3px,
-        rgba(0,195,255,0.025) 4px
-    );
-}
-
-.stars {
-    position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, #ffffff99 50%, transparent),
-        radial-gradient(1px 1px at 70% 20%, #00c3ff 50%, transparent),
-        radial-gradient(2px 2px at 80% 70%, #ffffff88 50%, transparent),
-        radial-gradient(1px 1px at 40% 80%, #00c3ff 50%, transparent),
-        radial-gradient(1px 1px at 55% 45%, #ffffff88 50%, transparent);
-    background-size: 350px 300px;
-    animation: stars 35s linear infinite;
-}
-
-@keyframes stars {
-    from { transform: translateY(0); }
-    to { transform: translateY(-300px); }
-}
-
-/* MAIN LAYOUT */
-
-.container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    padding: 45px 65px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-}
-
-.logo {
-    border-left: 3px solid #00c3ff;
-    padding-left: 17px;
-}
-
-.logo h1 {
-    font-size: 38px;
-    letter-spacing: 8px;
-    font-weight: 800;
-    color: #eaf8ff;
-}
-
-.logo span {
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: #00c3ff;
-}
-
-.status {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #00c3ff;
-    text-align: right;
-}
-
-.status .dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #00c3ff;
-    box-shadow: 0 0 12px #00c3ff;
-    margin-right: 8px;
-}
-
-/* CENTER */
-
-.middle {
-    display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 70px;
-    align-items: center;
-}
-
-.archive {
-    max-width: 600px;
-}
-
-.label {
-    font-size: 11px;
-    color: #00c3ff;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
-}
-
-.archive h2 {
-    font-size: 54px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.archive p {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #8faabd;
-    max-width: 450px;
-}
-
-.line {
-    width: 90px;
-    height: 2px;
-    background: #00c3ff;
-    margin: 25px 0;
-    box-shadow: 0 0 15px #00c3ff;
-}
-
-.planet {
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #00c3ff;
-}
-
-/* TERMINAL */
-
-.terminal {
-    background: rgba(5, 17, 29, 0.86);
-    border: 1px solid #176080;
-    padding: 25px;
-    box-shadow: 0 0 35px #001a2c;
-    position: relative;
-}
-
-.terminal::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 20px;
-    width: 75px;
-    height: 2px;
-    background: #00c3ff;
-    box-shadow: 0 0 12px #00c3ff;
-}
-
-.terminal-title {
-    color: #00c3ff;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-}
-
-.data {
-    margin-bottom: 18px;
-}
-
-.data small {
-    display: block;
-    color: #58788e;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 5px;
-}
-
-.data strong {
-    font-size: 13px;
-    font-weight: 500;
-    color: #dceeff;
-    overflow-wrap: anywhere;
-}
-
-.terminal-footer {
-    border-top: 1px solid #15364b;
-    padding-top: 15px;
-    margin-top: 20px;
-    color: #00c3ff;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-/* BOTTOM */
-
-.bottom {
-    width: 100%;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-#loadingStatus {
-    color: #9bb5c8;
-}
-
-#percent {
-    color: #00c3ff;
-}
-
-.progress {
-    width: 100%;
-    height: 5px;
-    background: #142536;
-    display: flex;
-    gap: 3px;
-    overflow: hidden;
-}
-
-.segment {
-    flex: 1;
-    background: #142536;
-    transition: background 0.3s;
-}
-
-.segment.active {
-    background: #00c3ff;
-    box-shadow: 0 0 12px #00c3ff;
-}
-
-.tip {
-    margin-top: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.tip-text {
-    font-size: 12px;
-    color: #8faabd;
-}
-
-.tip-label {
-    color: #00c3ff;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-right: 12px;
-}
-
-.footer {
-    margin-top: 30px;
-    border-top: 1px solid #15364b;
-    padding-top: 15px;
-    display: flex;
-    justify-content: space-between;
-    color: #476276;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-@media(max-width: 850px) {
-    .container { padding: 25px; }
-    .middle { grid-template-columns: 1fr; gap: 25px; }
-    .archive h2 { font-size: 35px; }
-    .terminal { display: none; }
-}
-</style>
-</head>
-
+.shade:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(1px 1px at 15% 22%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 72% 34%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 48% 78%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 88% 83%,#fff 50%,transparent 100%)}@media(prefers-reduced-motion:reduce){#backdrop,.fill.indeterminate{animation:none;transition:none}}
+</style></head>
 <body>
+<div id="backdrop" aria-hidden="true"></div>
+<div class="shade"></div>
+<header class="top">
+  <div class="brand">PSY SECTOR<small>IMPERIAL NETWORK</small></div>
+  <div class="server" id="connection">З'єднання з сервером</div>
+</header>
 
-<div class="background"></div>
-<div class="stars"></div>
+<main class="center">
+  <div class="kicker">GALACTIC EMPIRE · SECURE CONNECTION</div>
+  <div class="title">PSY SECTOR</div>
+  <div class="subtitle">IMPERIAL NETWORK</div>
+  <div class="separator"></div>
+  <div class="loadlabel" id="loadlabel">Підготовка до підключення…</div>
+  <div class="barrow">
+    <div class="track"><div class="fill indeterminate" id="fill"></div></div>
+    <div class="percent" id="percent">—</div>
+  </div>
+  <div class="status" id="status">Очікування відповіді сервера</div>
+  <div class="filecount" id="filecount">Очікування списку файлів</div>\n  <section class="tipbox" aria-live="polite"><div class="tiphead">Порада для бійця</div><div class="tiptext" id="tiptext">Перед початком служби ознайомся зі статутом і правилами підрозділу.</div></section>
+  <div class="extras"><button class="sound" id="soundButton" type="button">Увімкнути саундтрек</button><span class="intel" id="intel">Імперська мережа · канал стабільний</span></div><div style="margin-top:7px;font-size:9px;color:#8493a5;letter-spacing:.04em">Музика: Star Wars Style March — Luis_Humanoide · Pixabay</div>
+</main>
 
-<div class="container">
-
-    <div class="top">
-        <div class="logo">
-            <h1>PSY SECTOR</h1>
-            <span>IMPERIAL ROLEPLAY</span>
-        </div>
-
-        <div class="status">
-            <span class="dot"></span>
-            SYSTEM CONNECTING<br>
-            <span style="color:#58788e">GALACTIC NETWORK</span>
-        </div>
-    </div>
-
-    <div class="middle">
-
-        <div class="archive">
-            <div class="label">GALACTIC ARCHIVE // DATABASE</div>
-
-            <h2 id="planetName">CORUSCANT</h2>
-
-            <p id="planetDescription">
-                Столиця Галактичної Імперії.
-                Центр політичної влади та управління
-                всією Галактикою.
-            </p>
-
-            <div class="line"></div>
-
-            <div class="planet" id="planetCode">
-                PLANET ARCHIVE // 001
-            </div>
-        </div>
-
-        <div class="terminal">
-            <div class="terminal-title">
-                SYS::CONNECTION TERMINAL
-            </div>
-
-            <div class="data">
-                <small>SERVER</small>
-                <strong id="serverName">CONNECTING...</strong>
-            </div>
-
-            <div class="data">
-                <small>MAP</small>
-                <strong id="mapName">LOADING...</strong>
-            </div>
-
-            <div class="data">
-                <small>PLAYER STEAM ID</small>
-                <strong id="steamID">UNKNOWN</strong>
-            </div>
-
-            <div class="data">
-                <small>GAME MODE</small>
-                <strong id="gameMode">IMPERIAL ROLEPLAY</strong>
-            </div>
-
-            <div class="terminal-footer">
-                ENCRYPTED CONNECTION // PSY
-            </div>
-        </div>
-
-    </div>
-
-    <div class="bottom">
-
-        <div class="progress-info">
-            <span id="loadingStatus">INITIALIZING SYSTEM...</span>
-            <span id="percent">0%</span>
-        </div>
-
-        <div class="progress" id="progressBar"></div>
-
-        <div class="tip">
-            <div class="tip-text">
-                <span class="tip-label">IMPERIAL INTEL</span>
-                <span id="tipText">Підключення до галактичної мережі...</span>
-            </div>
-        </div>
-
-        <div class="footer">
-            <span>PSY SECTOR // IMPERIAL RP</span>
-            <span>GALACTIC EMPIRE</span>
-            <span>VERSION 1.9.0</span>
-        </div>
-
-    </div>
-
-</div>
+<footer class="bottom">
+  <span>Дотримуйся правил сервера</span>
+  <span>PSY SECTOR · IMPERIAL NETWORK</span>
+</footer>
 
 <script>
+(function(){
+  // Rotating cinematic backgrounds.
+  const backgrounds = [
+    "https://wallpaperswide.com/download/imperial_class_star_destroyer-wallpaper-2880x1800.jpg",
+    "https://www.sciencefictionclassics.com/content/images/2026/02/22026-Star-Wars-TIE-fighters-1.jpg",
+    "https://storage.ghost.io/c/23/9d/239db059-1afb-46e0-b528-f9b9d95bf28c/content/images/2025/09/92325-Star-Wars-3.jpg",
+    "https://wallpaperset.com/w/full/8/c/5/67603.jpg",
+    "https://images6.alphacoders.com/669/thumb-1920-669179.jpg",
+    "https://img2.wtftime.ru/store/2020/02/22/iI66XGCc_big_poster_ds.jpg",
+    "https://images4.alphacoders.com/199/199566.jpg",
+    "https://www.pixelstalk.net/wp-content/uploads/image10/Star-Wars-Space-wallpaper-with-a-breathtaking-view-of-the-Death-Star-orbiting-a-distant-planet-with-a-fleet-of-Star-Destroyers-nearby-and-stars-filling-the-sky.jpg",
+    "https://www.komar.de/media/catalog/product/cache/6/image/9df78eab33525d08d6e5fb8d27136e95/import/api-v1.1-file-public-files-pim-assets-97-ad-84-62-6284ad972eff292d45ce1a2e-images-f5-43-f8-65-65f843f541b02ba03c6c0559-xxl4-090-star-wars-the-dark-side-web.jpg",
+    "https://www.komar.de/media/catalog/product/cache/13/image/9df78eab33525d08d6e5fb8d27136e95/import/api-v1.1-file-public-files-pim-assets-97-ad-84-62-6284ad972eff292d45ce1a2e-images-49-1e-f8-65-65f81e495f18b477d8ef1fd6-x8-8445-star-wars-destroyer-deck-web.jpg",
+    "https://images3.alphacoders.com/833/833520.jpg",
+    "https://c4.wallpaperflare.com/wallpaper/408/569/254/imperial-stormtroopers-star-wars-the-force-awakens-film-star-wars-7-wallpaper-preview.jpg",
+    "https://c4.wallpaperflare.com/wallpaper/822/871/769/5c1cb14b5dbb9-wallpaper-preview.jpg"
+  ];
+  const backdrop = document.getElementById("backdrop");
+  let imageIndex = 0;
+  backgrounds.forEach(function(url){ const preload = new Image(); preload.src = url; });
 
-/* PROGRESS BAR */
+  function showBackground(index){
+    const image = new Image();
+    image.onload = function(){
+      backdrop.style.backgroundImage = 'url("' + backgrounds[index] + '")';
+      backdrop.style.opacity = "1";
+    };
+    image.onerror = function(){ backdrop.style.opacity = "1"; };
+    backdrop.style.opacity = "0.25";
+    image.src = backgrounds[index];
+  }
+  showBackground(imageIndex);
+  window.setInterval(function(){
+    imageIndex = (imageIndex + 1) % backgrounds.length;
+    showBackground(imageIndex);
+  }, 7000);
 
-const segmentCount = 40;
-const progressBar = document.getElementById("progressBar");
+  // Local soundtrack only: place imperial_march.mp3 beside this HTML file.
+  const soundButton = document.getElementById("soundButton");
+  const music = new Audio("imperial_march.mp3");
+  music.loop = true;
+  music.volume = 0.42;
+  let musicOn = false;
 
-for (let i = 0; i < segmentCount; i++) {
-    const segment = document.createElement("div");
-    segment.className = "segment";
-    progressBar.appendChild(segment);
-}
-
-let downloaded = 0;
-let total = 0;
-
-function updateProgress(value) {
-    value = Math.max(0, Math.min(100, value));
-
-    document.getElementById("percent").textContent =
-        Math.floor(value) + "%";
-
-    const segments = document.querySelectorAll(".segment");
-    const active = Math.floor(value / 100 * segmentCount);
-
-    segments.forEach((segment, index) => {
-        segment.classList.toggle("active", index < active);
-    });
-}
-
-function calculateProgress() {
-    if (total > 0) {
-        updateProgress(downloaded / total * 100);
+  soundButton.textContent = "Увімкнути оркестровий марш";
+  soundButton.addEventListener("click", function(){
+    if(!musicOn){
+      music.play().then(function(){
+        musicOn = true;
+        soundButton.textContent = "Вимкнути музику";
+      }).catch(function(){
+        soundButton.textContent = "Музика недоступна";
+        soundButton.title = "Перевір, чи imperial_march.mp3 лежить поруч із HTML-файлом";
+      });
+    } else {
+      music.pause();
+      musicOn = false;
+      soundButton.textContent = "Увімкнути оркестровий марш";
     }
-}
+  });
+  music.addEventListener("error", function(){
+    soundButton.title = "Додай поруч із HTML MP3-файл з назвою imperial_march.mp3";
+  });
 
-/* GARRY'S MOD CALLBACKS */
-
-function GameDetails(servername, serverurl, mapname,
-                     maxplayers, steamid, gamemode) {
-
-    document.getElementById("serverName").textContent =
-        servername || "PSY SECTOR";
-
-    document.getElementById("mapName").textContent =
-        mapname || "UNKNOWN";
-
-    document.getElementById("steamID").textContent =
-        steamid || "UNKNOWN";
-
-    document.getElementById("gameMode").textContent =
-        gamemode || "IMPERIAL ROLEPLAY";
-}
-
-function SetFilesNeeded(filesNeeded) {
-    document.getElementById("loadingStatus").textContent =
-        "PREPARING FILES...";
-}
-
-function SetFilesTotal(filesTotal) {
-    total = Number(filesTotal) || 0;
-    downloaded = 0;
-    calculateProgress();
-}
-
-function DownloadingFile(fileName) {
-    document.getElementById("loadingStatus").textContent =
-        "DOWNLOADING: " + (fileName || "FILE");
-}
-
-function SetFilesDownloaded(filesDownloaded) {
-    downloaded = Number(filesDownloaded) || 0;
-    calculateProgress();
-}
-
-function SetStatusChanged(status) {
-    document.getElementById("loadingStatus").textContent =
-        status || "CONNECTING...";
-}
-
-/* PLANET ARCHIVE */
-
-const planets = [
-    {
-        name: "CORUSCANT",
-        code: "PLANET ARCHIVE // 001",
-        description: "Столиця Галактичної Імперії. Центр політичної влади та управління всією Галактикою."
-    },
-    {
-        name: "TATOOINE",
-        code: "PLANET ARCHIVE // 002",
-        description: "Пустельна планета Зовнішнього Кільця. Місце контрабандистів, мисливців за головами та кримінальних угруповань."
-    },
-    {
-        name: "MUSTAFAR",
-        code: "PLANET ARCHIVE // 003",
-        description: "Вулканічна планета з екстремальними умовами. Важливий промисловий об'єкт Галактичної Імперії."
-    },
-    {
-        name: "HOTH",
-        code: "PLANET ARCHIVE // 004",
-        description: "Крижаний світ із суворим кліматом. Віддалена та небезпечна територія."
-    },
-    {
-        name: "ENDOR",
-        code: "PLANET ARCHIVE // 005",
-        description: "Лісовий супутник із густими лісами та складним рельєфом."
-    },
-    {
-        name: "KAMINO",
-        code: "PLANET ARCHIVE // 006",
-        description: "Океанічна планета, відома своїми містами над водою та технологіями клонування."
-    }
-];
-
-let planetIndex = 0;
-
-function changePlanet() {
-    planetIndex = (planetIndex + 1) % planets.length;
-
-    const planet = planets[planetIndex];
-
-    document.getElementById("planetName").textContent =
-        planet.name;
-
-    document.getElementById("planetCode").textContent =
-        planet.code;
-
-    document.getElementById("planetDescription").textContent =
-        planet.description;
-}
-
-setInterval(changePlanet, 7000);
-
-/* IMPERIAL INTEL */
-
-const tips = [
-    "Виконуйте накази командування та дотримуйтесь субординації.",
-    "Імперська безпека — відповідальність кожного солдата.",
-    "Не залишайте пост без дозволу старшого за званням.",
-    "Перевіряйте спорядження перед початком операції.",
-    "Доповідайте про підозрілу активність командуванню.",
-    "Пам'ятайте: дисципліна — основа Імперії.",
-    "Не відкривайте вогонь без ідентифікації цілі.",
-    "Дотримуйтесь радіодисципліни під час операцій.",
-    "Пораненим військовослужбовцям необхідна медична допомога.",
-    "Не розголошуйте службову інформацію.",
-    "Під час патрулювання контролюйте навколишню територію.",
-    "Виконуйте накази відповідно до свого підрозділу.",
-    "Командування відповідає за організацію операцій.",
-    "Підтримуйте порядок на військових об'єктах.",
-    "Не використовуйте службове обладнання без дозволу.",
-    "Повідомляйте про несправності техніки.",
-    "Зберігайте спокій під час бойових зіткнень.",
-    "Під час евакуації допомагайте пораненим.",
-    "Кожен солдат представляє Галактичну Імперію.",
-    "Пам'ятайте про свою присягу.",
-    "Дотримуйтесь наказів офіцерів.",
-    "Не залишайте товаришів під час операцій.",
-    "Перевіряйте частоту зв'язку перед виходом.",
-    "Служба Імперії вимагає дисципліни."
-];
-
-let tipIndex = 0;
-
-function changeTip() {
+  // Practical, rotating tips for players joining the server.
+  const tips = [
+    "Перед початком служби ознайомся зі статутом, правилами сервера та вимогами свого підрозділу.",
+    "Перевір налаштування мікрофона й гучність голосового чату до початку рольової сцени.",
+    "Не перебивай інших під час доповіді або наказу. Дочекайся паузи й говори коротко та по суті.",
+    "Під час RP відокремлюй знання свого гравця від знань персонажа. Не використовуй OOC-інформацію в IC.",
+    "Не виходь із рольової сцени без причини. Якщо сталася технічна проблема — повідом про це адміністрацію.",
+    "Якщо виник конфлікт, не переходь на образи. Зафіксуй ситуацію та звернися до адміністрації після сцени.",
+    "Не зловживай голосовим чатом: вимикай зайві шуми й не вмикай музику в мікрофон.",
+    "Не використовуй баги, сторонні програми чи помилки системи заради переваги. Повідом про знайдену проблему адміністрацію.",
+    "Перш ніж виконувати незрозумілу дію, уточни порядок дій у командира або відповідального за підрозділ.",
+    "Пам’ятай: якісний RP — це взаємодія з іншими гравцями, а не спроба перемогти будь-якою ціною."
+  ];
+  let tipIndex = 0;
+  const tipText = document.getElementById("tiptext");
+  window.setInterval(function(){
     tipIndex = (tipIndex + 1) % tips.length;
+    tipText.style.opacity = "0";
+    window.setTimeout(function(){
+      tipText.textContent = tips[tipIndex];
+      tipText.style.opacity = "1";
+    }, 250);
+  }, 9000);
+  tipText.style.transition = "opacity .25s ease";
 
-    document.getElementById("tipText").textContent =
-        tips[tipIndex];
-}
+  const intelMessages = [
+    "Імперська мережа · канал стабільний",
+    "Система перевіряє дані підключення",
+    "Синхронізація з центральним вузлом",
+    "Очікування підтвердження доступу",
+    "Захищений канал · передача даних"
+  ];
+  let intelIndex = 0;
+  const intel = document.getElementById("intel");
+  window.setInterval(function(){
+    intelIndex = (intelIndex + 1) % intelMessages.length;
+    intel.textContent = intelMessages[intelIndex];
+  }, 5200);
 
-setInterval(changeTip, 8000);
+  const fill = document.getElementById("fill");
+  const percent = document.getElementById("percent");
+  const label = document.getElementById("loadlabel");
+  const status = document.getElementById("status");
+  const filecount = document.getElementById("filecount");
+  const connection = document.getElementById("connection");
 
+  let totalFiles = null;
+  let filesNeeded = null;
+
+  function updateProgress(){
+    if (typeof totalFiles !== "number" || totalFiles <= 0 ||
+        typeof filesNeeded !== "number") return;
+
+    const remaining = Math.max(0, Math.min(totalFiles, filesNeeded));
+    const downloaded = totalFiles - remaining;
+    const progress = Math.max(0, Math.min(100, Math.round(downloaded / totalFiles * 100)));
+
+    fill.classList.remove("indeterminate");
+    fill.style.width = progress + "%";
+    percent.textContent = progress + "%";
+    filecount.textContent = "Завантажено файлів: " + downloaded + " / " + totalFiles;
+
+    if(progress >= 100){
+      label.textContent = "Файли завантажено";
+      status.textContent = "Завершення підключення до сервера…";
+    } else {
+      label.textContent = "Завантаження файлів сервера";
+    }
+  }
+
+  // Garry's Mod loading-screen callbacks
+  window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode){
+    connection.textContent = servername || "Підключення";
+    label.textContent = "Підключення до сервера…";
+    if(mapname) status.textContent = "Мапа: " + mapname;
+  };
+
+  window.SetFilesTotal = function(count){
+    totalFiles = Number(count);
+    updateProgress();
+  };
+
+  window.SetFilesNeeded = function(count){
+    filesNeeded = Number(count);
+    updateProgress();
+  };
+
+  window.DownloadingFile = function(filename){
+    if(filename){
+      status.textContent = "Завантаження: " + filename;
+    } else {
+      status.textContent = "Завантаження файлів сервера…";
+    }
+  };
+
+  window.SetStatusChanged = function(message){
+    if(message) status.textContent = String(message);
+    if(!totalFiles || filesNeeded === null){
+      label.textContent = "Підключення до сервера…";
+    }
+  };
+})();
 </script>
-
-</body>
-</html>
+</body></html>
