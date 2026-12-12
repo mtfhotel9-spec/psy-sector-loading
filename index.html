@@ -113,7 +113,7 @@ body{position:relative}
 
   // Local soundtrack only: place imperial_march.mp3 beside this HTML file.
   const soundButton = document.getElementById("soundButton");
-  const music = new Audio("imperial_march.mp3");
+  const music = new Audio("the_path_of_force.mp3");
   music.loop = true;
   music.volume = 0.42;
   let musicOn = false;
@@ -126,7 +126,7 @@ body{position:relative}
         soundButton.textContent = "Вимкнути музику";
       }).catch(function(){
         soundButton.textContent = "Музика недоступна";
-        soundButton.title = "Перевір, чи imperial_march.mp3 лежить поруч із HTML-файлом";
+        soundButton.title = "Тех неполадки";
       });
     } else {
       music.pause();
@@ -135,7 +135,7 @@ body{position:relative}
     }
   });
   music.addEventListener("error", function(){
-    soundButton.title = "Додай поруч із HTML MP3-файл з назвою imperial_march.mp3";
+    soundButton.title = "Музика недоступна";
   });
 
   // Practical, rotating tips for players joining the server.
