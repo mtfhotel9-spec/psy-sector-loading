@@ -65,7 +65,7 @@ body{position:relative}
   </div>
   <div class="status" id="status">Очікування відповіді сервера</div>
   <div class="filecount" id="filecount">Очікування списку файлів</div>\n  <section class="tipbox" aria-live="polite"><div class="tiphead">Порада для бійця</div><div class="tiptext" id="tiptext">Перед початком служби ознайомся зі статутом і правилами підрозділу.</div></section>
-  <div class="extras"><button class="sound" id="soundButton" type="button">Увімкнути саундтрек</button><span class="intel" id="intel">Імперська мережа · канал стабільний</span></div><div style="margin-top:7px;font-size:9px;color:#8493a5;letter-spacing:.04em">Музика: Star Wars Style March — Luis_Humanoide · Pixabay</div>
+  <div class="extras"><button class="sound" id="soundButton" type="button">Увімкнути саундтрек</button><span class="intel" id="intel">Імперська мережа · канал стабільний</span></div><div style="margin-top:7px;font-size:9px;color:#8493a5;letter-spacing:.04em">Музика: The Path of the Force · Pixabay</div>
 </main>
 
 <footer class="bottom">
@@ -111,14 +111,14 @@ body{position:relative}
     showBackground(imageIndex);
   }, 7000);
 
-  // Local soundtrack only: place imperial_march.mp3 beside this HTML file.
+  // Soundtrack: place the_path_of_force.mp3 beside this HTML file or host it beside index.html.
   const soundButton = document.getElementById("soundButton");
   const music = new Audio("the_path_of_force.mp3");
   music.loop = true;
   music.volume = 0.42;
   let musicOn = false;
 
-  soundButton.textContent = "Увімкнути оркестровий марш";
+  soundButton.textContent = "Увімкнути музику";
   soundButton.addEventListener("click", function(){
     if(!musicOn){
       music.play().then(function(){
@@ -131,7 +131,7 @@ body{position:relative}
     } else {
       music.pause();
       musicOn = false;
-      soundButton.textContent = "Увімкнути оркестровий марш";
+      soundButton.textContent = "Увімкнути музику";
     }
   });
   music.addEventListener("error", function(){
